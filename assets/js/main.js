@@ -387,7 +387,7 @@ function initCountdown() {
   const cdElement = document.getElementById('countdown');
   if (!cdElement) return;
 
-  const targetDateStr = cdElement.getAttribute('data-countdown') || '2027-02-14T19:00:00';
+  const targetDateStr = cdElement.getAttribute('data-countdown') || '2027-02-12T19:00:00';
   const targetDate = new Date(targetDateStr).getTime();
 
   const daysEl = document.getElementById('cd-days');
