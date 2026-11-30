@@ -479,8 +479,8 @@ function initStoryCarousel() {
   function update() {
     slides.forEach((slide, idx) => {
       let diff = idx - currentIndex;
-      if (diff > 1) diff -= slides.length;
-      if (diff < -1) diff += slides.length;
+      while (diff > slides.length / 2) diff -= slides.length;
+      while (diff < -slides.length / 2) diff += slides.length;
 
       slide.classList.toggle('is-current', diff === 0);
       slide.classList.toggle('is-next', diff === 1);
