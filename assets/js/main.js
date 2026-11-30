@@ -476,9 +476,6 @@ function initStoryCarousel() {
   const interval = 3500;
   const swipeThreshold = 50;
 
-  const dotsContainer = document.getElementById('carousel-dots');
-  const dots = dotsContainer ? Array.prototype.slice.call(dotsContainer.children) : [];
-
   function update() {
     slides.forEach((slide, idx) => {
       let diff = idx - currentIndex;
@@ -489,29 +486,12 @@ function initStoryCarousel() {
       slide.classList.toggle('is-next', diff === 1);
       slide.classList.toggle('is-prev', diff === -1);
     });
-
-    dots.forEach((dot, idx) => {
-      dot.classList.toggle('is-active', idx === currentIndex);
-    });
   }
 
   function advance(step) {
     currentIndex = (currentIndex + step + slides.length) % slides.length;
     update();
   }
-
-  function goTo(idx) {
-    currentIndex = (idx + slides.length) % slides.length;
-    update();
-  }
-
-  dots.forEach((dot, idx) => {
-    dot.addEventListener('click', (e) => {
-      e.stopPropagation();
-      goTo(idx);
-      startAutoplay();
-    });
-  });
 
   function startAutoplay() {
     stopAutoplay();
