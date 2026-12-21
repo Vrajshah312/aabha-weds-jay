@@ -1220,6 +1220,15 @@ body::before {
   color: var(--gold);
 }
 
+.rituals__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 540px;
+}
+
 .rituals__card {
   position: relative;
   width: 100%;
