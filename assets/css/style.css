@@ -1460,7 +1460,8 @@ body::before {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: clamp(0.85rem, 2.5vw, 1.45rem);
   align-items: center;
   text-align: center;
   padding: 0;
@@ -1513,10 +1514,10 @@ body::before {
 .blessings__body {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
+  justify-content: center;
+  gap: clamp(0.95rem, 2.8vw, 1.55rem);
   width: 100%;
-  padding-top: 0.35rem;
+  padding-top: 0.25rem;
 }
 
 .blessings__quote {
